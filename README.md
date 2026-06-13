@@ -2,6 +2,8 @@
 
 Dashboard React untuk menampilkan visualisasi data populasi Amerika Serikat berdasarkan World Bank Public API. Project ini dibuat sebagai technical test Front End Engineer dengan fokus pada chart, filter tahun, integrasi API, struktur kode yang rapi, dan responsive layout.
 
+Live Demo > https://worldbank-nolimit.vercel.app/
+
 ## Test Requirement
 
 Public API:

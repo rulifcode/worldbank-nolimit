@@ -226,7 +226,7 @@ File: `src/components/filters/YearRangeFilter.jsx`
 Clone repository:
 
 ```bash
-git clone <repository-url>
+git clone <repository-https://github.com/rulifcode/worldbank-nolimit>
 cd worldbank-dashboard
 ```
 

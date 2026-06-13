@@ -4,7 +4,7 @@ import Topbar from "./Topbar";
 
 const SIDEBAR_WIDTH = 280;
 
-export default function Layout({ children }) {
+export default function Layout({ children, mode, onToggleColorMode }) {
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       <Sidebar width={SIDEBAR_WIDTH} />
@@ -16,7 +16,7 @@ export default function Layout({ children }) {
           transition: "margin 180ms ease",
         }}
       >
-        <Topbar />
+        <Topbar mode={mode} onToggleColorMode={onToggleColorMode} />
 
         <Box
           component="main"

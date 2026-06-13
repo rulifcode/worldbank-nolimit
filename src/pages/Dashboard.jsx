@@ -25,8 +25,12 @@ import {
 
 const cardStyles = {
   p: 3,
-  border: "1px solid rgba(148, 163, 184, 0.22)",
-  boxShadow: "0 16px 36px rgba(15, 23, 42, 0.05)",
+  border: "1px solid",
+  borderColor: "divider",
+  boxShadow: (theme) =>
+    theme.palette.mode === "dark"
+      ? "0 18px 40px rgba(0, 0, 0, 0.22)"
+      : "0 16px 36px rgba(15, 23, 42, 0.05)",
 };
 
 const summaryCardMeta = {
@@ -78,8 +82,12 @@ export default function Dashboard() {
           p: { xs: 2.5, md: 4 },
           mb: 3,
           overflow: "hidden",
-          border: "1px solid rgba(148, 163, 184, 0.22)",
-          boxShadow: "0 18px 44px rgba(15, 23, 42, 0.06)",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: (theme) =>
+            theme.palette.mode === "dark"
+              ? "0 18px 44px rgba(0, 0, 0, 0.26)"
+              : "0 18px 44px rgba(15, 23, 42, 0.06)",
         }}
       >
         <Box
@@ -98,8 +106,12 @@ export default function Dashboard() {
               size="small"
               sx={{
                 mb: 1.5,
-                bgcolor: "rgba(37, 99, 235, 0.08)",
-                color: "primary.dark",
+                bgcolor: (theme) =>
+                  theme.palette.mode === "dark"
+                    ? "rgba(96, 165, 250, 0.14)"
+                    : "rgba(37, 99, 235, 0.08)",
+                color: (theme) =>
+                  theme.palette.mode === "dark" ? "primary.light" : "primary.dark",
                 fontWeight: 700,
               }}
             />
@@ -125,8 +137,12 @@ export default function Dashboard() {
               px: 2,
               py: 1.5,
               borderRadius: 2,
-              bgcolor: "rgba(15, 23, 42, 0.04)",
-              border: "1px solid rgba(148, 163, 184, 0.22)",
+              bgcolor: (theme) =>
+                theme.palette.mode === "dark"
+                  ? "rgba(255, 255, 255, 0.04)"
+                  : "rgba(15, 23, 42, 0.04)",
+              border: "1px solid",
+              borderColor: "divider",
               minWidth: { xs: "100%", sm: 270 },
             }}
           >

@@ -6,7 +6,7 @@ import {
   YAxis,
   Tooltip,
 } from "recharts";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 import {
   formatPopulation,
   formatPopulationMillions,
@@ -17,6 +17,19 @@ const CHART_HEIGHT = 360;
 
 export default function LineChartPopulation({ data }) {
   const { ref, width } = useElementSize();
+  const theme = useTheme();
+  const gridColor =
+    theme.palette.mode === "dark" ? "rgba(148, 163, 184, 0.22)" : "#e2e8f0";
+  const tickColor = theme.palette.text.secondary;
+  const tooltipStyle = {
+    border: `1px solid ${theme.palette.divider}`,
+    borderRadius: 8,
+    backgroundColor: theme.palette.background.paper,
+    boxShadow:
+      theme.palette.mode === "dark"
+        ? "0 16px 32px rgba(0, 0, 0, 0.26)"
+        : "0 16px 32px rgba(15, 23, 42, 0.12)",
+  };
 
   if (!data.length) {
     return (
@@ -47,13 +60,13 @@ export default function LineChartPopulation({ data }) {
             bottom: 6,
           }}
         >
-          <CartesianGrid strokeDasharray="4 4" stroke="#e2e8f0" vertical={false} />
+          <CartesianGrid strokeDasharray="4 4" stroke={gridColor} vertical={false} />
 
           <XAxis
             dataKey="year"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#64748b", fontSize: 12 }}
+            tick={{ fill: tickColor, fontSize: 12 }}
             padding={{ left: 16, right: 16 }}
           />
 
@@ -61,7 +74,7 @@ export default function LineChartPopulation({ data }) {
             width={78}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#64748b", fontSize: 12 }}
+            tick={{ fill: tickColor, fontSize: 12 }}
             domain={["dataMin - 1000000", "dataMax + 1000000"]}
             tickFormatter={formatPopulationMillions}
           />
@@ -69,11 +82,7 @@ export default function LineChartPopulation({ data }) {
           <Tooltip
             formatter={(value) => [formatPopulation(value), "Population"]}
             labelFormatter={(label) => `Year ${label}`}
-            contentStyle={{
-              border: "1px solid rgba(148, 163, 184, 0.3)",
-              borderRadius: 8,
-              boxShadow: "0 16px 32px rgba(15, 23, 42, 0.12)",
-            }}
+            contentStyle={tooltipStyle}
           />
 
           <Line

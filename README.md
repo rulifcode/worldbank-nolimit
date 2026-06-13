@@ -32,6 +32,8 @@ Kriteria tugas:
 - Loading state dan error state untuk proses fetch data.
 - Responsive dashboard layout dengan sidebar, topbar, cards, filter, dan chart area.
 - Refactored business logic pada utility file agar component tetap fokus untuk render UI.
+- Dark mode dan light mode dengan toggle pada topbar.
+- Splash screen awal menggunakan logo US dari folder assets.
 
 ## Tech Stack
 
@@ -98,6 +100,7 @@ src/
 │   └── layout/
 │       ├── Layout.jsx
 │       ├── Sidebar.jsx
+│       ├── SplashScreen.jsx
 │       └── Topbar.jsx
 |
 ├── hooks/
@@ -109,6 +112,9 @@ src/
 |
 ├── utils/
 │   └── populationUtils.js
+|
+├── theme/
+│   └── appTheme.js
 |
 ├── App.jsx
 ├── index.css
@@ -160,6 +166,22 @@ File: `src/pages/Dashboard.jsx`
 - Mengatur state `startYear` dan `endYear`.
 - Menampilkan loading state, error state, serta content dashboard.
 
+### Theme
+
+File: `src/theme/appTheme.js`
+
+- Menyediakan konfigurasi Material UI theme.
+- Mendukung light mode dan dark mode.
+- Mode tersimpan di `localStorage` agar preferensi user tetap tersimpan.
+
+### Splash Screen
+
+File: `src/components/layout/SplashScreen.jsx`
+
+- Ditampilkan saat aplikasi pertama kali dibuka.
+- Menggunakan logo US dari `src/assets/usa-sphere-flag-logo.png`.
+- Memberikan transisi awal sebelum dashboard tampil.
+
 ### Charts
 
 File: `src/components/charts/LineChartPopulation.jsx`
@@ -191,6 +213,13 @@ File: `src/components/filters/YearRangeFilter.jsx`
 | Mobile | Content 1 column, sidebar hidden, compact topbar |
 | Tablet | Content tetap mudah dibaca dengan spacing responsif |
 | Desktop / Wide | Sidebar fixed, topbar sticky, chart area melebar |
+
+## UI Interaction
+
+- User dapat memilih `Start Year` dan `End Year`.
+- Line chart dan pie chart otomatis berubah berdasarkan year range.
+- User dapat mengganti tampilan light mode dan dark mode dari tombol pada topbar.
+- Saat aplikasi dibuka, splash screen menampilkan logo US sebelum dashboard muncul.
 
 ## Installation
 
@@ -250,16 +279,6 @@ npm.cmd run build
 
 Build berhasil. Jika muncul warning chunk size dari Vite, warning tersebut berasal dari bundle dependency seperti Material UI dan Recharts, bukan error aplikasi.
 
-## Future Improvements
-
-- Dark mode.
-- Multiple countries.
-- Country search.
-- Population comparison.
-- Export to CSV.
-- Download chart image.
-- Loading skeleton.
-- More detailed error recovery.
 
 ## Author
 

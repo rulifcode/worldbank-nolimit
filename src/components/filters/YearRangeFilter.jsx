@@ -24,8 +24,12 @@ export default function YearRangeFilter({
       sx={{
         p: { xs: 2, md: 2.5 },
         mb: 3,
-        border: "1px solid rgba(148, 163, 184, 0.22)",
-        boxShadow: "0 12px 32px rgba(15, 23, 42, 0.04)",
+        border: "1px solid",
+        borderColor: "divider",
+        boxShadow: (theme) =>
+          theme.palette.mode === "dark"
+            ? "0 14px 32px rgba(0, 0, 0, 0.2)"
+            : "0 12px 32px rgba(15, 23, 42, 0.04)",
       }}
     >
       <Box
@@ -46,7 +50,10 @@ export default function YearRangeFilter({
               flex: "0 0 auto",
               placeItems: "center",
               borderRadius: 2,
-              bgcolor: "rgba(37, 99, 235, 0.08)",
+              bgcolor: (theme) =>
+                theme.palette.mode === "dark"
+                  ? "rgba(96, 165, 250, 0.14)"
+                  : "rgba(37, 99, 235, 0.08)",
               color: "primary.main",
             }}
           >

@@ -5,7 +5,7 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 import {
   formatPopulation,
   POPULATION_CHART_COLORS,
@@ -16,6 +16,16 @@ const CHART_HEIGHT = 360;
 
 export default function PieChartPopulation({ data }) {
   const { ref, width } = useElementSize();
+  const theme = useTheme();
+  const tooltipStyle = {
+    border: `1px solid ${theme.palette.divider}`,
+    borderRadius: 8,
+    backgroundColor: theme.palette.background.paper,
+    boxShadow:
+      theme.palette.mode === "dark"
+        ? "0 16px 32px rgba(0, 0, 0, 0.26)"
+        : "0 16px 32px rgba(15, 23, 42, 0.12)",
+  };
 
   if (!data.length) {
     return (
@@ -59,18 +69,18 @@ export default function PieChartPopulation({ data }) {
 
           <Tooltip
             formatter={(value) => [formatPopulation(value), "Population"]}
-            contentStyle={{
-              border: "1px solid rgba(148, 163, 184, 0.3)",
-              borderRadius: 8,
-              boxShadow: "0 16px 32px rgba(15, 23, 42, 0.12)",
-            }}
+            contentStyle={tooltipStyle}
           />
 
           <Legend
             verticalAlign="bottom"
             iconType="circle"
             formatter={(value) => `Year ${value}`}
-            wrapperStyle={{ paddingTop: 16, fontSize: 13 }}
+            wrapperStyle={{
+              paddingTop: 16,
+              fontSize: 13,
+              color: theme.palette.text.secondary,
+            }}
           />
         </PieChart>
       )}
